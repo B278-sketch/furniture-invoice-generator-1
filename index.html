@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bushra Furniture Invoice Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ==========================
+            HEADER
+    =========================== -->
+
+    <header>
+
+        <h1>BUSHRA FURNITURE</h1>
+
+        <p>Furniture Estimation & Invoice Generator</p>
+
+    </header>
+
+
+    <!-- ==========================
+        INVOICE INFORMATION
+    =========================== -->
+
+    <section class="card">
+
+        <div class="top-grid">
+
+            <div class="input-box">
+
+                <label>Invoice No.</label>
+
+                <input
+                    type="text"
+                    id="invoiceNo"
+                    readonly>
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Date</label>
+
+                <input
+                    type="date"
+                    id="invoiceDate">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+        CUSTOMER DETAILS
+    =========================== -->
+
+    <section class="card">
+
+        <h2>Customer Details</h2>
+
+        <div class="grid">
+
+            <div class="input-box">
+
+                <label>Customer Name</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter Customer Name">
+
+            </div>
+
+            <div class="input-box">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    id="phone"
+                    placeholder="Enter Phone Number">
+
+            </div>
+
+        </div>
+
+    </section>
+        <!-- ==========================
+            ADD ITEM
+    =========================== -->
+
+    <section class="card">
+
+        <h2>Add Item</h2>
+
+        <div class="grid">
+
+            <!-- Item Type -->
+
+            <div class="input-box">
+
+                <label>Item Type</label>
+
+                <select id="itemType">
+
+                    <option value="area">Area Based Item</option>
+
+                    <option value="fixed">Fixed Price Item</option>
+
+                </select>
+
+            </div>
+
+            <!-- Item Name -->
+
+            <div class="input-box">
+
+                <label>Item Name</label>
+
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Example : Door, Bed, Window">
+
+            </div>
+
+            <!-- Length -->
+
+            <div class="input-box area-field">
+
+                <label>Length (Inch.Sooth)</label>
+
+                <input
+                    type="text"
+                    id="length"
+                    placeholder="80.2">
+
+            </div>
+
+            <!-- Breadth -->
+
+            <div class="input-box area-field">
+
+                <label>Breadth (Inch.Sooth)</label>
+
+                <input
+                    type="text"
+                    id="breadth"
+                    placeholder="33">
+
+            </div>
+
+            <!-- Quantity -->
+
+            <div class="input-box">
+
+                <label>Quantity</label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    value="1"
+                    min="1">
+
+            </div>
+
+            <!-- Rate -->
+
+            <div class="input-box">
+
+                <label id="rateLabel">
+
+                    Rate (₹ / Sq.ft)
+
+                </label>
+
+                <input
+                    type="number"
+                    id="rate"
+                    placeholder="650">
+
+            </div>
+
+            <!-- Area -->
+
+            <div class="input-box area-field">
+
+                <label>Calculated Area</label>
+
+                <input
+                    type="text"
+                    id="areaDisplay"
+                    placeholder="Auto Calculated"
+                    readonly>
+
+            </div>
+
+            <!-- Amount -->
+
+            <div class="input-box">
+
+                <label>Amount</label>
+
+                <input
+                    type="text"
+                    id="amountDisplay"
+                    placeholder="Auto Calculated"
+                    readonly>
+
+            </div>
+
+        </div>
+
+        <div class="button-group">
+
+            <button id="addBtn">
+
+                + Add Item
+
+            </button>
+
+        </div>
+
+    </section>
+        <!-- ==========================
+            INVOICE ITEMS
+    =========================== -->
+
+    <section class="card">
+
+        <h2>Invoice Items</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>No.</th>
+
+                        <th>Type</th>
+
+                        <th>Item</th>
+
+                        <th>Size (L × B)</th>
+
+                        <th>Qty</th>
+
+                        <th>Area (Sq.ft)</th>
+
+                        <th>Rate</th>
+
+                        <th>Amount</th>
+
+                        <th>Delete</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+            GRAND TOTAL
+    =========================== -->
+
+    <section class="grand-total-card">
+
+        <div class="total-row">
+
+            <span>Total Items</span>
+
+            <strong id="totalItems">
+
+                0
+
+            </strong>
+
+        </div>
+
+        <div class="total-row">
+
+            <span>Grand Total</span>
+
+            <strong id="grandTotal">
+
+                ₹0.00
+
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================
+            ACTION BUTTONS
+    =========================== -->
+
+    <section class="button-section">
+
+        <button
+            id="downloadBtn"
+            class="download-btn">
+
+            Download Invoice
+
+        </button>
+
+        <button
+            id="printBtn"
+            class="print-btn">
+
+            Print Invoice
+
+        </button>
+
+        <button
+            id="clearBtn"
+            class="clear-btn">
+
+            Clear All
+
+        </button>
+
+    </section>
+
+</div>
+
+
+<!-- ==========================
+        JS LIBRARIES
+========================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+
+<!-- ==========================
+        CUSTOM JS
+========================== -->
+
+<script src="script.js"></script>
+
+<script src="invoice.js"></script>
+
+</body>
+
+</html>
